@@ -67,8 +67,8 @@ modules:
       - /share/metainfo
     sources:
       - type: archive
-        url: https://github.com/elementary/granite/archive/6.2.0.tar.gz
-        sha256: 067d31445da9808a802fca523630c3e4b84d2d7c78ae547ced017cb7f3b9c6b5
+        url: https://github.com/elementary/granite/archive/6.3.0.tar.gz
+        sha256: 52382ee6dd393614543371649a5444821b660c9b67d975d0c2413a0979d432cc
         x-checker-data:
           type: json
           url: https://api.github.com/repos/elementary/granite/releases
@@ -89,15 +89,17 @@ modules:
       - /share/metainfo
     sources:
       - type: archive
-        url: https://github.com/elementary/granite/archive/7.8.1.tar.gz
-        sha256: bc8e7946ca091fdeeeebeb64db4e95d33a3ffb879048137f8d8a41ecd76caa3f
+        url: https://github.com/elementary/granite/archive/7.9.0.tar.gz
+        sha256: 7568ca7b9f8954c80ee84754fb45b3676ad0bb8eab9c15c8d1aa428fa731f70b
         x-checker-data:
           type: json
-          url: https://api.github.com/repos/elementary/granite/releases/latest
-          version-query: .tag_name
-          url-query: '"https://github.com/elementary/granite/archive/" + .tag_name
-            + ".tar.gz"'
-          timestamp-query: .published_at
+          url: https://api.github.com/repos/elementary/granite/releases
+          version-query: '[.[] | select(.tag_name | test("^7\\..*$"))] | max_by(.tag_name)
+            | .tag_name'
+          url-query: '"https://github.com/elementary/granite/archive/" + ([.[] | select(.tag_name
+            | test("^7\\..*$"))] | max_by(.tag_name) | .tag_name) + ".tar.gz"'
+          timestamp-query: '[.[] | select(.tag_name | test("^7\\..*$"))] | max_by(.tag_name)
+            | .published_at'
 
   - name: stylesheet
     buildsystem: meson
